@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafetería Aroma Dulce</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-top: 60px;
+      background-color: #f8f5f2;
+    }
+    .navbar {
+      background-color: #4e342e !important;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #d7ccc8 !important;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      height: 450px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .btn-primary {
+      background-color: #6d4c41;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #5d4037;
+    }
+    footer {
+      background-color: #4e342e;
+      color: #d7ccc8;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Aroma Dulce</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pedidos">Pedidos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="inicio" class="hero text-center">
+  <div>
+    <h1>Bienvenido a Aroma Dulce</h1>
+    <p class="lead">Pasión por el café, compromiso con la calidad</p>
+  </div>
+</section>
+
+<!-- Menú -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">Nuestro Menú Destacado</h2>
+  <div class="row justify-content-center">
+    <!-- Producto 1 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4">
+        <img src="img/capuccino.jpg" class="card-img-top" alt="Capuccino">
+        <div class="card-body text-center">
+          <h5 class="card-title">Capuccino</h5>
+          <p class="card-text">Un clásico con espuma de leche suave.</p>
+          <a href="menu.html" class="btn btn-outline-dark">Ver Menú Completo</a>
+        </div>
+      </div>
+    </div>
+    <!-- Producto 2 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm mb-4">
+        <img src="img/latte.jpg" class="card-img-top" alt="Latte">
+        <div class="card-body text-center">
+          <h5 class="card-title">Latte</h5>
+          <p class="card-text">Café suave con leche cremosa.</p>
+          <a href="menu.html" class="btn btn-outline-dark">Ver Menú Completo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Menú -->
+<div class="modal fade" id="infoModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="infoTitulo"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="infoCuerpo"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pedidos -->
+<section id="pedidos" class="container my-5">
+  <h2 class="text-center mb-4">Haz tu Pedido o Reserva</h2>
+  <form class="row g-3 shadow p-4 bg-white rounded" onsubmit="return validarFormulario()">
+    <div class="col-md-6">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" id="nombre" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Correo</label>
+      <input type="email" class="form-control" id="correo" required>
+    </div>
+    <div class="col-12">
+      <label class="form-label">Pedido/Reserva</label>
+      <textarea class="form-control" id="pedido" rows="3" required></textarea>
+    </div>
+    <div class="col-12 text-center">
+      <button type="submit" class="btn btn-primary">Enviar Pedido</button>
+    </div>
+  </form>
+</section>
+
+
+
+<!-- Contacto -->
+<section id="contacto" class="container my-5">
+  <h2 class="text-center mb-4">Contáctanos</h2>
+  <p class="text-center">📍 Dirección: Calle Real, Cristo Rey, Santo Domingo</p>
+  <p class="text-center">📞 Teléfono: (809) 555-1234</p>
+  <p class="text-center">✉️ Correo: contacto@aromadulce.com</p>
+  <div class="text-center">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.835121!2d-69.9335!3d18.4801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf89e028d3a13b%3A0x9cd27c0b4d92b1d0!2sCristo%20Rey%2C%20Santo%20Domingo!5e0!3m2!1ses!2sdo!4v1700000000000" width="600" height="300" style="border:0;" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Aroma Dulce | Cristo Rey, Santo Domingo</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Modal Menú
+  function mostrarInfo(nombre, descripcion, precio) {
+    document.getElementById("infoTitulo").innerText = nombre;
+    document.getElementById("infoCuerpo").innerHTML = `<p>${descripcion}</p><p><b>Precio:</b> ${precio}</p>`;
+    new bootstrap.Modal(document.getElementById("infoModal")).show();
+  }
+
+  // Validación de formulario
+  function validarFormulario() {
+    let nombre = document.getElementById("nombre").value.trim();
+    let correo = document.getElementById("correo").value.trim();
+    let pedido = document.getElementById("pedido").value.trim();
+    if (nombre === "" || correo === "" || pedido === "") {
+      alert("Todos los campos son obligatorios.");
+      return false;
+    }
+    alert("✅ Pedido enviado con éxito. Gracias por elegirnos.");
+    return true;
+  }
+</script>
+</body>
+</html>
